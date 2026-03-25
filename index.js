@@ -6,8 +6,17 @@
  * @returns {boolean} whether the wizard can cast the spell
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO
+  if (isSpellPrepared) {
+    return true;
+  }
+
+  if (hasScroll) {
+    return true;
+  }
+
+  return false;
 }
+return isSpellPrepared || hasScroll;
 
 /**
  * A creature is hidden from an observer if it is actively hiding
@@ -17,7 +26,8 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  * @returns {boolean} whether the creature is hidden from the observer
  */
 function isHidden(hiding, aware) {
-  // TODO
+  if (hiding) true;
+  else false;
 }
 
 /**
@@ -28,7 +38,10 @@ function isHidden(hiding, aware) {
  * @returns {boolean} whether the strike hits
  */
 function doesStrikeHit(attack, ac) {
-  // TODO
+  if (attack >= ac) {
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -39,7 +52,10 @@ function doesStrikeHit(attack, ac) {
  * @returns {boolean} whether the strike is a critical hit
  */
 function doesStrikeCrit(attack, ac) {
-  // TODO
+  if (attack >= ac + 10) {
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -51,7 +67,8 @@ function doesStrikeCrit(attack, ac) {
  * @returns {number} total hit points after healing
  */
 function heal(maxHp, currentHp, healAmount) {
-  // TODO
+  const healedHp = currentHp + healAmount;
+  return Math.min(healedHp, maxHp);
 }
 
 /**
@@ -71,7 +88,21 @@ function heal(maxHp, currentHp, healAmount) {
  * @returns {number} the character's proficiency bonus
  */
 function getProficiencyBonus(level, rank) {
-  // TODO
+  switch (rank) {
+    case "untrained":
+      return 0;
+    case "trained":
+      return level + 2;
+    case "expert":
+      return level + 4;
+    case "master":
+      return level + 6;
+    case "legendary":
+      return level + 8;
+    default:
+      // Optional: handle invalid rank
+      return 0;
+  }
 }
 
 /**
@@ -85,7 +116,11 @@ function getProficiencyBonus(level, rank) {
  * @returns {number} the cover bonus to AC
  */
 function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+  if (!behindObstacle) {
+    return 0;
+  }
+
+  return takingCover ? 4 : 2;
 }
 
 /**
@@ -101,7 +136,16 @@ function getCoverBonus(behindObstacle, takingCover) {
  * @returns {number} the creature's remaining HP after taking damage
  */
 function getRemainingHp(maxHp, currentHp, damage) {
-  // TODO
+  function getRemainingHp(maxHp, currentHp, damage) {
+    // Instant death: damage >= 2 * max HP
+    if (damage >= maxHp * 2) {
+      return -1;
+    }
+  }
+
+  // Calculate remaining HP, floor at 0
+  const remaining = currentHp - damage;
+  return Math.max(0, remaining);
 }
 
 /**
@@ -113,7 +157,25 @@ function getRemainingHp(maxHp, currentHp, damage) {
  * @returns {boolean} whether the creature can see
  */
 function canSee(light, vision) {
-  // TODO
+  function canSee(light, vision) {
+    // Normalize inputs for robustness
+    const normalizedLight = light.toLowerCase().trim();
+    const normalizedVision = vision.toLowerCase().trim();
+
+    if (normalizedLight === "bright") {
+      return true; // Everyone sees in bright light
+    }
+
+    if (normalizedVision === "dark") {
+      return true; // Darkvision sees everything
+    }
+
+    if (normalizedLight === "dim" && normalizedVision === "low-light") {
+      return true; // Low-light vision handles dim light
+    }
+
+    return false; // Default: can't see
+  }
 }
 
 /**
@@ -127,5 +189,15 @@ function canSee(light, vision) {
  * @returns {number} damage dealt by the strike
  */
 function getStrikeDamage(attack, ac, damage) {
-  // TODO
+  // Hit = attack >= AC (simple d20-style mechanic)
+  if (attack < ac) {
+    return 0; // Miss
+  }
+
+  // Critical hit = beats AC by 10+ (common RPG rule)
+  if (attack >= ac + 10) {
+    return damage * 2; // Critical hit: double damage
+  }
+
+  return damage; // Normal hit
 }
